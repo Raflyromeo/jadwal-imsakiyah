@@ -13,14 +13,7 @@ export function HeroSection() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom 20%",
-          toggleActions: "play reverse play reverse"
-        }
-      });
+      const tl = gsap.timeline();
       
       tl.fromTo(
         titleRef.current,
