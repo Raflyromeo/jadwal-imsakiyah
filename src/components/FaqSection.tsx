@@ -8,9 +8,11 @@ import { HelpCircle } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function FaqSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -42,33 +44,49 @@ export function FaqSection() {
         <div className="inline-flex items-center justify-center p-3 rounded-full bg-emerald-500/10 mb-4">
           <HelpCircle className="w-8 h-8 text-emerald-400" />
         </div>
-        <h2 className="text-3xl font-bold text-white mb-2 font-amiri">Tanya Jawab</h2>
-        <p className="text-slate-400">Pertanyaan umum seputar jadwal Imsakiyah</p>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 font-amiri">{t("faqTitle")}</h2>
+        <p className="text-slate-600 dark:text-slate-400">{t("faqDesc")}</p>
       </div>
 
       <Accordion type="single" collapsible className="w-full space-y-4faq-item">
-        <AccordionItem value="item-1" className="border-slate-800 bg-slate-900/50 backdrop-blur-sm px-6 rounded-2xl faq-item">
-          <AccordionTrigger className="text-left text-white hover:text-emerald-400 hover:no-underline">
-            Dari mana sumber data jadwal sholat ini?
+        <AccordionItem value="item-1" className="bg-white/40 dark:bg-slate-950/40 backdrop-blur-2xl px-6 rounded-3xl faq-item border border-white/50 dark:border-slate-800/50 shadow-[0_4px_24px_rgba(0,0,0,0.05)] overflow-hidden">
+          <AccordionTrigger className="text-left font-semibold tracking-wide text-slate-800 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 hover:no-underline py-5">
+            {t("faq1Q")}
           </AccordionTrigger>
-          <AccordionContent className="text-slate-400 leading-relaxed">
-            Data jadwal sholat ini bersumber dari API publik MyQuran, yang mengambil data resmi dari Kementerian Agama Republik Indonesia (Kemenag RI).
+          <AccordionContent className="text-slate-600 dark:text-slate-400 leading-relaxed pb-6">
+            {t("faq1A")}
           </AccordionContent>
         </AccordionItem>
-        <AccordionItem value="item-2" className="border-slate-800 bg-slate-900/50 backdrop-blur-sm px-6 rounded-2xl faq-item">
-          <AccordionTrigger className="text-left text-white hover:text-emerald-400 hover:no-underline">
-            Apakah jadwal ini berlaku untuk seluruh Indonesia?
+        <AccordionItem value="item-2" className="bg-white/40 dark:bg-slate-950/40 backdrop-blur-2xl px-6 rounded-3xl faq-item border border-white/50 dark:border-slate-800/50 shadow-[0_4px_24px_rgba(0,0,0,0.05)] overflow-hidden">
+          <AccordionTrigger className="text-left font-semibold tracking-wide text-slate-800 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 hover:no-underline py-5">
+            {t("faq2Q")}
           </AccordionTrigger>
-          <AccordionContent className="text-slate-400 leading-relaxed">
-            Ya, Anda dapat mencari berdasarkan kota atau kabupaten di seluruh Indonesia. Pastikan mencari nama kota yang sesuai dengan data Kemenag.
+          <AccordionContent className="text-slate-600 dark:text-slate-400 leading-relaxed pb-6">
+            {t("faq2A")}
           </AccordionContent>
         </AccordionItem>
-        <AccordionItem value="item-3" className="border-slate-800 bg-slate-900/50 backdrop-blur-sm px-6 rounded-2xl faq-item">
-          <AccordionTrigger className="text-left text-white hover:text-emerald-400 hover:no-underline">
-            Mengapa waktu Imsak dan Subuh berbeda?
+        <AccordionItem value="item-3" className="bg-white/40 dark:bg-slate-950/40 backdrop-blur-2xl px-6 rounded-3xl faq-item border border-white/50 dark:border-slate-800/50 shadow-[0_4px_24px_rgba(0,0,0,0.05)] overflow-hidden">
+          <AccordionTrigger className="text-left font-semibold tracking-wide text-slate-800 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 hover:no-underline py-5">
+            {t("faq3Q")}
           </AccordionTrigger>
-          <AccordionContent className="text-slate-400 leading-relaxed">
-            Waktu Imsak ditetapkan sekitar 10 menit sebelum waktu Subuh sebagai kehati-hatian (احتياط) agar orang yang berpuasa sempat bersiap-siap dan menghentikan puasanya tepat sebelum azan Subuh berkumandang.
+          <AccordionContent className="text-slate-600 dark:text-slate-400 leading-relaxed pb-6">
+            {t("faq3A")}
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-4" className="bg-white/40 dark:bg-slate-950/40 backdrop-blur-2xl px-6 rounded-3xl faq-item border border-white/50 dark:border-slate-800/50 shadow-[0_4px_24px_rgba(0,0,0,0.05)] overflow-hidden">
+          <AccordionTrigger className="text-left font-semibold tracking-wide text-slate-800 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 hover:no-underline py-5">
+            {t("faq4Q")}
+          </AccordionTrigger>
+          <AccordionContent className="text-slate-600 dark:text-slate-400 leading-relaxed pb-6">
+            {t("faq4A")}
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-5" className="bg-white/40 dark:bg-slate-950/40 backdrop-blur-2xl px-6 rounded-3xl faq-item border border-white/50 dark:border-slate-800/50 shadow-[0_4px_24px_rgba(0,0,0,0.05)] overflow-hidden">
+          <AccordionTrigger className="text-left font-semibold tracking-wide text-slate-800 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 hover:no-underline py-5">
+            {t("faq5Q")}
+          </AccordionTrigger>
+          <AccordionContent className="text-slate-600 dark:text-slate-400 leading-relaxed pb-6">
+            {t("faq5A")}
           </AccordionContent>
         </AccordionItem>
       </Accordion>
