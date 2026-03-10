@@ -44,6 +44,7 @@
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-marquee: marquee 60s linear infinite;
 
   @keyframes accordion-down {
     from { height: 0; }
@@ -53,6 +54,28 @@
     from { height: var(--radix-accordion-content-height); }
     to { height: 0; }
   }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 1rem)); }
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.dark::view-transition-old(root) {
+  z-index: 1;
+}
+.dark::view-transition-new(root) {
+  z-index: 2;
+}
+html:not(.dark)::view-transition-old(root) {
+  z-index: 2;
+}
+html:not(.dark)::view-transition-new(root) {
+  z-index: 1;
 }
 
 :root {
