@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Moon, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
@@ -10,33 +11,52 @@ export function HeroSection() {
   const { t } = useLanguage();
 
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.fromTo(
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom 20%",
+          toggleActions: "play reverse play reverse"
+        }
+      });
+      
+      tl.fromTo(
         titleRef.current,
         { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 }
-      );
-      gsap.fromTo(
+        { y: 0, opacity: 1, duration: 1, ease: "power3.out" }
+      )
+      .fromTo(
         descRef.current,
         { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.4 }
-      );
-      gsap.fromTo(
+        { y: 0, opacity: 1, duration: 1, ease: "power3.out" },
+        "-=0.5"
+      )
+      .fromTo(
         ".hero-icon",
         { scale: 0, opacity: 0, rotation: -45 },
-        { scale: 1, opacity: 1, rotation: 0, duration: 1, ease: "back.out(1.5)", delay: 0.1 }
+        { scale: 1, opacity: 1, rotation: 0, duration: 1, ease: "back.out(1.5)" },
+        "-=0.8"
       );
     }, heroRef);
 
     return () => ctx.revert();
   }, []);
 
-  const scrollToJadwal = () => {
+  const scrollToJadwal = (e: React.MouseEvent) => {
+    e.preventDefault();
     const element = document.getElementById("jadwal");
     if (element) {
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
       window.scrollTo({
-        top: element.offsetTop - 80,
-        behavior: "smooth",
+        top: offsetPosition,
+        behavior: "smooth"
       });
     }
   };
@@ -58,14 +78,15 @@ export function HeroSection() {
         {t("heroDesc")}
       </p>
 
-      <button
+      <a
+        href="#jadwal"
         onClick={scrollToJadwal}
-        className="group relative px-8 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white font-medium transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.2)] dark:shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:-translate-y-1"
+        className="group relative px-8 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white font-medium transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.2)] dark:shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:-translate-y-1 inline-flex"
       >
         <span className="relative z-10 flex items-center gap-2">
           {t("heroButton")}
         </span>
-      </button>
+      </a>
     </section>
   );
 }
