@@ -199,12 +199,12 @@ export function JadwalSection() {
               onFocus={() => {
                 if (kotaList.length > 0) setShowDropdown(true);
               }}
-              className="w-full pl-12 pr-4 py-6 bg-white dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-full focus-visible:ring-emerald-500/50 focus-visible:border-emerald-500 shadow-xl"
+              className="w-full pl-12 pr-4 py-6 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-white/50 dark:border-slate-800/50 shadow-[0_8px_32px_rgba(0,0,0,0.05)] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 rounded-full focus-visible:ring-emerald-500/50 focus-visible:border-emerald-500"
             />
           </div>
 
           {showDropdown && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[300px] overflow-y-auto custom-scrollbar">
+            <div className="absolute top-full left-0 right-0 mt-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/50 dark:border-slate-800/50 rounded-3xl shadow-[0_16px_40px_rgba(0,0,0,0.1)] overflow-hidden z-50 max-h-[300px] overflow-y-auto custom-scrollbar">
               {searchLoading ? (
                 <div className="flex items-center justify-center p-6 text-slate-500 gap-2">
                   <Loader2 className="w-5 h-5 animate-spin text-emerald-500" />
@@ -216,7 +216,7 @@ export function JadwalSection() {
                     <button
                       key={kota.id}
                       onClick={() => handleSelectKota(kota)}
-                      className="w-full text-left px-6 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors flex items-center gap-3 group"
+                      className="w-full text-left px-6 py-4 hover:bg-white/80 dark:hover:bg-slate-800/80 transition-all flex items-center gap-3 group border-b border-slate-200/30 dark:border-slate-700/30 last:border-0"
                     >
                       <MapPin className="w-4 h-4 text-slate-400 group-hover:text-emerald-500 transition-colors" />
                       <span className="text-slate-700 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white">{kota.lokasi}</span>
@@ -241,7 +241,7 @@ export function JadwalSection() {
       )}
 
       {error && (
-        <div className="flex flex-col items-center justify-center py-10 px-6 text-center bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-2xl max-w-lg w-full text-red-600 dark:text-red-400 gap-3">
+        <div className="flex flex-col items-center justify-center py-10 px-6 text-center bg-red-500/10 dark:bg-red-500/20 backdrop-blur-xl border border-red-500/20 dark:border-red-500/30 shadow-lg rounded-3xl max-w-lg w-full text-red-600 dark:text-red-400 gap-3">
           <AlertCircle className="w-8 h-8" />
           <p>{error}</p>
         </div>
@@ -250,11 +250,11 @@ export function JadwalSection() {
       {jadwal && !loading && (
         <div className="w-full flex flex-col items-center">
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
-            <div className="flex items-center gap-2 px-6 py-2.5 bg-white dark:bg-slate-900/60 border border-emerald-200 dark:border-slate-800 rounded-full text-emerald-600 dark:text-emerald-400 backdrop-blur-sm shadow-sm">
+            <div className="flex items-center gap-2 px-6 py-2.5 bg-white/50 dark:bg-slate-900/50 border border-white/40 dark:border-slate-800/60 rounded-full text-emerald-600 dark:text-emerald-400 backdrop-blur-xl shadow-sm">
               <MapPin className="w-4 h-4" />
-              <span className="font-medium">{jadwal.kota}</span>
+              <span className="font-semibold tracking-wide">{jadwal.kota}</span>
             </div>
-            <div className="flex items-center gap-2 px-6 py-2.5 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-full text-slate-600 dark:text-slate-300 backdrop-blur-sm shadow-sm">
+            <div className="flex items-center gap-2 px-6 py-2.5 bg-white/50 dark:bg-slate-900/50 border border-white/40 dark:border-slate-800/60 rounded-full text-slate-600 dark:text-slate-300 backdrop-blur-xl shadow-sm">
               <Calendar className="w-4 h-4" />
               <span className="font-medium">{jadwal.tanggal}</span>
             </div>
@@ -266,10 +266,10 @@ export function JadwalSection() {
               return (
                 <div
                   key={key}
-                  className={`jadwal-card-anim relative overflow-hidden rounded-2xl p-6 flex flex-col items-center justify-center text-center transition-all duration-300 group ${
+                  className={`jadwal-card-anim relative overflow-hidden rounded-3xl p-6 flex flex-col items-center justify-center text-center transition-all duration-300 group backdrop-blur-2xl ${
                     isHighlight 
-                      ? "bg-emerald-50 dark:bg-emerald-500/10 border-2 border-emerald-500 dark:border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.15)]" 
-                      : "bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm hover:shadow"
+                      ? "bg-emerald-500/10 dark:bg-emerald-500/10 border border-emerald-500/40 dark:border-emerald-500/50 shadow-[0_8px_32px_rgba(16,185,129,0.2)]" 
+                      : "bg-white/40 dark:bg-slate-900/40 border border-white/50 dark:border-slate-800/50 hover:border-white/80 dark:hover:border-slate-700/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
                   }`}
                 >
                   {isHighlight && (
@@ -293,13 +293,13 @@ export function JadwalSection() {
           </div>
 
           {jadwalBulanIni.length > 0 && (
-            <div className="w-full mt-8 bg-white dark:bg-slate-900/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="w-full mt-10 bg-white/40 dark:bg-slate-900/40 backdrop-blur-2xl rounded-3xl p-6 border border-white/50 dark:border-slate-800/50 shadow-[0_8px_32px_rgba(0,0,0,0.05)] overflow-hidden">
               <h3 className="text-xl font-bold mb-6 text-slate-900 dark:text-white flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-emerald-500" />
                 {t("tableFullMonth")}
               </h3>
               
-              <div className="overflow-x-auto rounded-xl border border-slate-100 dark:border-slate-800">
+              <div className="overflow-x-auto rounded-2xl border border-white/50 dark:border-slate-800/50 bg-white/20 dark:bg-slate-900/20">
                 <Table>
                   <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
                     <TableRow>
@@ -315,7 +315,7 @@ export function JadwalSection() {
                       return (
                         <TableRow 
                           key={index}
-                          className={isToday ? "bg-emerald-50 dark:bg-emerald-900/20 font-medium" : ""}
+                          className={isToday ? "bg-emerald-500/10 dark:bg-emerald-500/20 font-medium backdrop-blur-md" : ""}
                         >
                           <TableCell className="whitespace-nowrap">{row.tanggal}</TableCell>
                           {Object.keys(WAKTU_LABELS).map((waktuKey) => (
