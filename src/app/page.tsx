@@ -7,6 +7,8 @@ import { HeroSection } from "@/components/HeroSection";
 import { JadwalSection } from "@/components/JadwalSection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
+import { AboutSection } from "@/components/AboutSection";
+import { Marquee } from "@/components/Marquee";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -42,23 +44,31 @@ export default function Home() {
   }, []);
 
   return (
-    <div ref={containerRef} className="bg-slate-950 min-h-screen text-slate-50 selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div ref={containerRef} className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-50 selection:bg-emerald-500/30 selection:text-emerald-900 dark:selection:text-emerald-200 overflow-x-hidden flex flex-col">
       <FloatingNavbar />
       
       <main className="relative z-10">
         <HeroSection />
         
+        <Marquee />
+
         <div className="relative">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-900/10 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/3" />
           
           <JadwalSection />
         </div>
         
+        <Marquee />
+
         <div className="relative">
           <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-teal-900/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/3 -translate-x-1/3" />
           
           <FaqSection />
         </div>
+        
+        <Marquee />
+
+        <AboutSection />
       </main>
 
       <Footer />
